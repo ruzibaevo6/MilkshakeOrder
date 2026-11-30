@@ -2,14 +2,15 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to the Milkshake Bar!");
 
-        Milkshake[] menu = {
-                new ChocolateMilkshake(),
-                new VanillaMilkshake(),
-                new StrawberryMilkshake()
+        MilkshakeCreator[] creators = {
+                new ChocolateCreator(),
+                new VanillaCreator(),
+                new StrawberryCreator()
         };
 
-        for (Milkshake shake : menu) {
-            System.out.printf("%s - %d so'm%n", shake.getDescription(), shake.getPrice());
+        for (MilkshakeCreator creator : creators) {
+            Milkshake shake = creator.prepareMilkshake();
+            System.out.printf("Price: %d so'm%n", shake.getPrice());
         }
     }
 }
