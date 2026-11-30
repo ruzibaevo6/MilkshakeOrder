@@ -2,11 +2,67 @@
 
 Java console application for ordering a customised milkshake.
 
-- **Product:** Milkshake
+> **Work in progress.** Everything under "TEAM ONLY" must be deleted before submission.
+
+## Product
+
+The chosen product is a **milkshake**. A customer chooses one flavour and customises it with toppings. Prices are in Uzbek so'm.
+
 - **Java version:** 17
 - **Launcher:** `src/Main.java`
 
-> **Work in progress.** The sections "Team plan" and "How to start" are for the team only. Delete them before submission and complete the README checklist at the end.
+| Flavour | Class | Price |
+|---|---|---|
+| Chocolate | `ChocolateMilkshake` | 30000 so'm |
+| Vanilla | `VanillaMilkshake` | 28000 so'm |
+| Strawberry | `StrawberryMilkshake` | 32000 so'm |
+
+| Topping | Class | Price | Type |
+|---|---|---|---|
+| Whipped cream | `WhippedCream` | 5000 so'm | Topping |
+| Oreo | `Oreo` | 6000 so'm | Topping |
+| Caramel syrup | `CaramelSyrup` | 4000 so'm | Sauce |
+| Chocolate syrup | `ChocolateSyrup` | 4500 so'm | Sauce |
+
+## Main features
+
+*To be completed when the order, command, payment and menu are finished.*
+
+## Design patterns
+
+### Creational: Factory Method
+
+**Where:** `MilkshakeCreator` is the abstract creator and declares `createMilkshake()`. `ChocolateCreator`, `VanillaCreator` and `StrawberryCreator` override it, and each returns its own flavour.
+
+**Why:** the code that starts an order should not depend on a particular flavour class. `prepareMilkshake()` uses the result only through the `Milkshake` interface, so it works the same way for every flavour. To add a flavour, we write one milkshake class and one creator, and then add the creator to the list of choices. The existing flavours and creators do not change.
+
+### Structural: Decorator
+
+**Where:** `ToppingDecorator` implements `Milkshake` and also holds another `Milkshake`. `WhippedCream` and `Oreo` extend it directly. `CaramelSyrup` and `ChocolateSyrup` extend it through `SauceDecorator`.
+
+**Why:** customers can combine toppings freely. With inheritance alone, every combination would need its own class, such as `ChocolateMilkshakeWithOreoAndCream`. A decorator instead wraps a milkshake while the program is running and adds its own name and price to the result of the milkshake inside it. A decorated milkshake is still a `Milkshake`, so the rest of the program treats it in the same way as a plain one.
+
+**Mutually exclusive sauces:** `hasSauce()` is passed from each topping to the milkshake inside it, so a sauce is found even under other toppings. `SauceDecorator` uses it to reject a second sauce.
+
+### Behavioural: Command
+
+*To be completed when the pattern is implemented.*
+
+## Team and Git usernames
+
+| Student ID | Git username(s) in the log |
+|---|---|
+| 20550 | `Bekhruz Ruziboev` (commits), `ruzibaevo6` (pull request merges on GitHub) |
+| *friend's ID* | *friend's Git username* |
+
+## Notes and assumptions
+
+- A milkshake can have only one sauce: caramel syrup or chocolate syrup.
+- Other toppings can be combined, and the same one can be added more than once.
+
+---
+
+# TEAM ONLY - delete before submission
 
 ## Team plan
 
@@ -16,51 +72,28 @@ Java console application for ordering a customised milkshake.
 | Milkshake flavours | 20550 | Done |
 | Factory Method (creational pattern) | 20550 | Done |
 | Decorator toppings (structural pattern) | 20550 | Done |
-| Exclusive topping rules | 20550 | To do |
+| Exclusive sauces | 20550 | Done |
 | Order | Friend | To do |
 | Command with undo (behavioural pattern) | Friend | To do |
 | Payment | Friend | To do |
 | Console menu and notifications | Friend | To do |
 | Class diagram, README, testing, contribution report | Both | To do |
 
-## What is done
-
-### Flavours
-`Milkshake` is the interface that everything uses:
-
-```java
-String getDescription();
-int getPrice();          // in so'm
-```
-
-`BaseMilkshake` holds the private name and price of a plain shake. The flavours extend it.
-
-| Flavour | Price |
-|---|---|
-| Chocolate | 30000 so'm |
-| Vanilla | 28000 so'm |
-| Strawberry | 32000 so'm |
-
-### Factory Method
-`MilkshakeCreator` is abstract. Each flavour has its own creator: `ChocolateCreator`, `VanillaCreator`, `StrawberryCreator`.
+## How to use the finished code
 
 ```java
 MilkshakeCreator creator = new ChocolateCreator();
 Milkshake shake = creator.prepareMilkshake();   // also prints "You selected: ..."
+shake = new Oreo(shake);                        // same variable, new description and price
+
+if (shake.hasSauce()) {                         // check before adding a sauce
+    System.out.println("Sorry, a milkshake can have only one sauce.");
+} else {
+    shake = new CaramelSyrup(shake);
+}
 ```
 
-### Decorator
-A topping wraps a milkshake and adds its own name and price. `ToppingDecorator` is the abstract parent.
-
-| Topping | Class | Price |
-|---|---|---|
-| Whipped cream | `WhippedCream` | 5000 so'm |
-| Oreo | `Oreo` | 6000 so'm |
-| Caramel syrup | `CaramelSyrup` | 4000 so'm |
-
-```java
-shake = new Oreo(shake);   // same variable, new description and price
-```
+Adding a second sauce without this check throws an `IllegalArgumentException`.
 
 ## What friend needs to do
 
@@ -95,7 +128,7 @@ Work in this order, with one branch per step.
 - Take Git log screenshots named with your own ID, and save your AI chat log if you use AI.
 
 ## Agree together
-- **Exclusive toppings:** which toppings cannot be combined, and which method checks it. Agree before starting `AddToppingCommand`.
+- **Exclusive sauces:** the menu must call `hasSauce()` before it adds a sauce, as shown above.
 - **File ownership:** 20550 edits flavours, creators and toppings. Friend edits order, commands, payment, menu and `Main`. Ask before editing each other's files.
 
 ## How to start
@@ -127,8 +160,8 @@ git switch -c feature/command-undo
 
 ## README checklist before submission
 - [ ] Main features
-- [ ] Creational pattern and why
-- [ ] Structural pattern and why
+- [x] Creational pattern and why
+- [x] Structural pattern and why
 - [ ] Behavioural pattern and why
 - [ ] Git usernames with student IDs
 - [ ] Notes and assumptions
