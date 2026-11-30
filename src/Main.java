@@ -12,5 +12,11 @@ public class Main {
             Milkshake shake = creator.prepareMilkshake();
             System.out.printf("Price: %d so'm%n", shake.getPrice());
         }
+
+        Milkshake order = new ChocolateCreator().prepareMilkshake();
+        order = new WhippedCream(order);
+        order = new Oreo(order);
+        order = new CaramelSyrup(order);
+        System.out.printf("%s - %d so'm%n", order.getDescription(), order.getPrice());
     }
 }
