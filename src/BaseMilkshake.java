@@ -23,4 +23,10 @@ public abstract class BaseMilkshake implements Milkshake {
     public int getPrice() {
         return basePrice;
     }
+
+    // A plain milkshake has no sauce
+    @Override
+    public boolean hasSauce() {
+        return false;
+    }
 }

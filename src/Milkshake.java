@@ -4,4 +4,7 @@ public interface Milkshake {
 
     // Price in so'm
     int getPrice();
+
+    // True if a sauce has already been added
+    boolean hasSauce();
 }
