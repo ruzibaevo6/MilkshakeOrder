@@ -29,4 +29,10 @@ public abstract class ToppingDecorator implements Milkshake {
     public int getPrice() {
         return milkshake.getPrice() + toppingPrice;
     }
+
+    // An ordinary topping does not change whether there is a sauce
+    @Override
+    public boolean hasSauce() {
+        return milkshake.hasSauce();
+    }
 }
