@@ -1,5 +1,5 @@
 import java.util.Scanner;
-
+import java.util.function.UnaryOperator;
 
 public class ConsoleMenu {
     private final Scanner scanner = new Scanner(System.in);
@@ -30,10 +30,10 @@ public class ConsoleMenu {
             if (payForOrder(order)) {
                 System.out.println("Your order has been placed. Enjoy your milkshake!");
             } else {
-                System.out.println("Your order is cancelled");
+                System.out.println("Your order has been cancelled.");
             }
         } else {
-            System.out.println("Your order is cancelled");
+            System.out.println("Your order has been cancelled.");
         }
     }
 
@@ -53,7 +53,7 @@ public class ConsoleMenu {
         } else if (choice == 3) {
             creator = new StrawberryCreator();
         } else {
-            System.out.println("Your order has been cancelled");
+            System.out.println("Your order has been cancelled.");
             return;
         }
         order.setMilkshake(creator.prepareMilkshake());
@@ -75,15 +75,22 @@ public class ConsoleMenu {
                 finished = true;
             } else if (choice == 5) {
                 if (history.undoLast()) {
-                    System.out.println("Last topping is removed");
+                    System.out.println("The last topping has been removed.");
                 } else {
-                    System.out.println("There is nothing to undo");
+                    System.out.println("There is nothing to undo.");
                 }
                 showOrder(order);
             } else {
+                UnaryOperator<Milkshake> topping = switch (choice) {
+                    case 1 -> WhippedCream::new;
+                    case 2 -> Oreo::new;
+                    case 3 -> CaramelSyrup::new;
+                    default -> ChocolateSyrup::new; // choice 4, readNumber allows only 0-5
+                };
                 try {
-                    history.run(new AddToppingCommand(order, choice));
-                } catch (IllegalStateException e) {
+                    history.run(new AddToppingCommand(order, topping));
+                } catch (IllegalArgumentException e) {
+                    // thrown by SauceDecorator when the milkshake already has a sauce
                     System.out.println(e.getMessage());
                 }
                 showOrder(order);
@@ -111,9 +118,10 @@ public class ConsoleMenu {
                 payment = demoCard;
             }
             if (payment.pay(total)) {
+                System.out.println("Paid by " + payment.getName().toLowerCase() + ".");
                 return true;
             }
-            System.out.println("Please try again or choose another payment method");
+            System.out.println("Please try again or choose another payment method.");
         }
     }
 
@@ -155,7 +163,7 @@ public class ConsoleMenu {
             if (line.equals("n")) {
                 return false;
             }
-            System.out.println("Please type y or n");
+            System.out.println("Please type y or n.");
         }
     }
 }

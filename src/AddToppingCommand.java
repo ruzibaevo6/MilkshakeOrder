@@ -1,40 +1,27 @@
-public class AddToppingCommand implements Command {
-    public static final int WHIPPED_CREAM = 1;
-    public static final int OREO = 2;
-    public static final int CARAMEL_SYRUP = 3;
-    public static final int CHOCOLATE_SYRUP = 4;
+import java.util.function.UnaryOperator;
 
+public class AddToppingCommand implements Command {
     private final Order order;
-    private final int topping;
+    // wraps a milkshake in one topping, for example WhippedCream::new
+    private final UnaryOperator<Milkshake> addTopping;
     private Milkshake previous;
 
-    public AddToppingCommand(Order order, int topping) {
+    public AddToppingCommand(Order order, UnaryOperator<Milkshake> addTopping) {
+        if (order == null || addTopping == null) {
+            throw new IllegalArgumentException("Order and topping must not be null.");
+        }
         this.order = order;
-        this.topping = topping;
+        this.addTopping = addTopping;
     }
 
-    private boolean isSauce() {
-        return topping == CARAMEL_SYRUP || topping == CHOCOLATE_SYRUP;
-    }
-
+    // the one-sauce rule is checked in SauceDecorator, which throws IllegalArgumentException,
+    // so a rejected topping leaves the order unchanged
     @Override
     public void execute() {
         Milkshake shake = order.getMilkshake();
-        // it was implemented because the sauces are limited, only one sauce per milkshake
-        if (isSauce() && shake.hasSauce()) {
-            throw new IllegalStateException("Your milkshake already has a sauce. Only one sauce is allowed");
-        }
+        Milkshake withTopping = addTopping.apply(shake);
         previous = shake;
-        if (topping == WHIPPED_CREAM) {
-            shake = new WhippedCream(shake);
-        } else if (topping == OREO) {
-            shake = new Oreo(shake);
-        } else if (topping == CARAMEL_SYRUP) {
-            shake = new CaramelSyrup(shake);
-        } else {
-            shake = new ChocolateSyrup(shake);
-        }
-        order.setMilkshake(shake);
+        order.setMilkshake(withTopping);
     }
 
     @Override

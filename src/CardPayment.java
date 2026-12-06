@@ -8,11 +8,11 @@ public class CardPayment implements Payment {
     @Override
     public boolean pay(int amount) {
         if (balance < amount) {
-            System.out.println("Card declined. Balance: " + balance + " so'm");
+            System.out.println("Card declined. Balance: " + balance + " so'm.");
             return false;
         }
         balance -= amount;
-        System.out.println("Card accepted. Remaining balance: " + balance + " so'm");
+        System.out.println("Card accepted. Remaining balance: " + balance + " so'm.");
         return true;
     }
 
