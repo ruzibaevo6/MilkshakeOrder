@@ -163,3 +163,23 @@ each one.
 ## Team and Git usernames
 
 Two students completed this project, Bekhruz Ruziboev (00020550) and Azizbek Tukhtasinov (00024660). The GitHub usernames are ruzibaevo6 and cheezysteezy. We divided the tasks between each other and helped the parts where we lacked experience or needed help so the whole project includes both of our work and knowledge as a team.
+
+## Notes and assumptions
+
+- **One milkshake per order.** Each order has one milkshake. To buy another one,
+  the customer starts a new order after the first one is finished.
+- **Prices.** All prices are whole numbers in Uzbek soums, so we used `int` and no
+  decimals.
+- **Toppings.** Whipped cream and Oreo can be added more than once, for example
+  for an extra portion. Only one sauce is allowed, because two sauces would mix
+  and change the taste.
+- **Payment is simulated.** No real money or card details are used. The demo card
+  starts with 100,000 soums, and its balance is kept only while the program is
+  running. When the program is closed and opened again, it starts from 100,000
+  soums again.
+- **Cash.** The customer can give up to 10,000,000 soums in cash, and the program
+  calculates the change.
+- **No saved data.** Orders are not saved to a file or a database. The program
+  only shows the result in the console.
+- **Console only.** The program has no graphical interface; all input is typed
+  as numbers or `y`/`n`.
