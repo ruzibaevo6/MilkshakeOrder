@@ -1,135 +1,165 @@
 # Milkshake Order
 
-Java console application for ordering a customised milkshake.
+## Product
 
-- **Product:** Milkshake
-- **Java version:** 17
-- **Launcher:** `src/Main.java`
+We chose Milkshake Order as our coursework topic. It is a Java console application for ordering a customised milkshake for different tastes. The customer can choose a base flavour, then adds toppings one by one. After the change, the program shows the updated description and price. Also, the last topping can be undone and the price also changes. When the milkshake is ready, the customer can pay by cash or by card or cancel the order. In the cash system, the user needs to write the amount of the money to pay just to make sure the amount is correct, while in the card system, we made default 100,000 soums available in the card.
 
-> **Work in progress.** The sections "Team plan" and "How to start" are for the team only. Delete them before submission and complete the README checklist at the end.
+There are 3 flavours available: chocolate (30,000 soums), vanilla (28,000 soums), strawberry (32,000 soums).
 
-## Team plan
+When it comes to toppings there are 4 options: whipped cream (5,000 soums), Oreo (6,000 soums), caramel syrup and chocolate syrup which are the sauces (4,000 and 4,500 soums respectively)
 
-| Part | Owner | Status |
-|---|---|---|
-| Project skeleton | 20550 | Done |
-| Milkshake flavours | 20550 | Done |
-| Factory Method (creational pattern) | 20550 | Done |
-| Decorator toppings (structural pattern) | 20550 | Done |
-| Exclusive topping rules | 20550 | To do |
-| Order | Friend | To do |
-| Command with undo (behavioural pattern) | Friend | To do |
-| Payment | Friend | To do |
-| Console menu and notifications | Friend | To do |
-| Class diagram, README, testing, contribution report | Both | To do |
+## Main features
 
-## What is done
 
-### Flavours
-`Milkshake` is the interface that everything uses:
+We have added many features for the program to create variety for the customers. I will give them in order and highlight what the program does.
 
-```java
-String getDescription();
-int getPrice();          // in so'm
-```
+1. Choose a flavour: chocolate, vanilla or strawberry. This can be chosen from a menu, and the program creates the milkshake and saves it in the order together with its price.
 
-`BaseMilkshake` holds the private name and price of a plain shake. The flavours extend it.
+2. Add toppings: whipped cream, Oreo, caramel syrup and chocolate syrup. The customer can add them one by one, and whipped cream and Oreo can be added more than once. Each topping adds its own name and price to the milkshake.
 
-| Flavour | Price |
-|---|---|
-| Chocolate | 30000 so'm |
-| Vanilla | 28000 so'm |
-| Strawberry | 32000 so'm |
+3. One sauce only: caramel syrup and chocolate syrup are sauces, and a milkshake can have only one of them. If the customer tries to add a second sauce, the program tells them that only one sauce is allowed and the order does not change.
 
-### Factory Method
-`MilkshakeCreator` is abstract. Each flavour has its own creator: `ChocolateCreator`, `VanillaCreator`, `StrawberryCreator`.
+4. Updated price: after every change, the program shows the full description of the milkshake and the new price, so the customer always knows how much they will pay.
 
-```java
-MilkshakeCreator creator = new ChocolateCreator();
-Milkshake shake = creator.prepareMilkshake();   // also prints "You selected: ..."
-```
+5. Undo: the customer can remove the last topping, and the price goes back to what it was before. Undo can be used again and again until only the base flavour is left. Every added topping is saved as a command in a stack, so the last one added is the first one removed. If there is nothing to undo, the program says so.
 
-### Decorator
-A topping wraps a milkshake and adds its own name and price. `ToppingDecorator` is the abstract parent.
+6. Cash payment: the customer writes the amount of cash they give. If it is enough, the program shows the change; if it is not enough, it shows how much more money is needed.
 
-| Topping | Class | Price |
-|---|---|---|
-| Whipped cream | `WhippedCream` | 5000 so'm |
-| Oreo | `Oreo` | 6000 so'm |
-| Caramel syrup | `CaramelSyrup` | 4000 so'm |
+7. Card payment: this is a demo card with 100,000 soums by default. If the balance is enough, the program shows the remaining balance; if not, the card is declined and the customer can choose another payment method.
 
-```java
-shake = new Oreo(shake);   // same variable, new description and price
-```
+8. Cancel the order: the customer can cancel when choosing the flavour, before paying, or on the payment menu.
 
-## What friend needs to do
+9. Several orders: after one order is finished, the customer can start a new one without restarting the program.
 
-Work in this order, with one branch per step.
+10. Safe input: if the customer types letters, leaves the line empty or types a number that is not in the menu, the program does not crash. It asks again and shows which numbers are allowed.
 
-### 1. Order (`feature/order`)
-- `Order` keeps the current `Milkshake` in a private field.
-- It has a getter and a setter, and the setter rejects `null`.
-- **Done when:** an order can return its description and total price.
+## How to run
 
-### 2. Command with undo (`feature/command-undo`)
-- `Command` interface: `execute()` and `undo()`.
-- `AddToppingCommand`: saves the previous `Milkshake`, then adds a topping. `undo()` puts the previous one back.
-- `CommandHistory`: runs commands and undoes the last one.
-- **Done when:** undo restores the old description and price, and undoing with nothing to undo shows a message instead of crashing.
+The program needs Java 17 or newer. It does not use any external libraries, so
+nothing else has to be installed.
 
-### 3. Payment (`feature/payment`)
-- `Payment` interface with `CashPayment` and `CardPayment`.
-- This only imitates payment. Do not store real card numbers.
-- **Done when:** both types can pay for an order through a `Payment` variable.
+IntelliJ IDEA is recommended IDE, since we used it during the creation of the program 
 
-### 4. Console menu (`feature/console-menu`)
-- `ConsoleMenu`: choose a flavour, add toppings, undo, pay, then place or cancel the order.
-- Use the creators and commands. Do not call `new ChocolateMilkshake()` in the menu.
-- Show the updated description and price after every change.
-- Replace the demo code in `Main` with a call to `ConsoleMenu`.
-- **Done when:** letters, empty lines and numbers outside the menu never crash the program, and all text is polite and correct English.
+1. Open the `MilkshakeOrder` folder in IntelliJ IDEA.
+2. If IntelliJ asks for a JDK, choose Java 17.
+3. Open `src/Main.java` and click the green Run button next to `main`.
+4. The menu appears in the Run window at the bottom. Type the number of your
+   choice and press Enter.
 
-### Also
-- Draw the order, command and payment half of the class diagram.
-- Write the features, Command and "how to run" sections of this README.
-- Take Git log screenshots named with your own ID, and save your AI chat log if you use AI.
 
-## Agree together
-- **Exclusive toppings:** which toppings cannot be combined, and which method checks it. Agree before starting `AddToppingCommand`.
-- **File ownership:** 20550 edits flavours, creators and toppings. Friend edits order, commands, payment, menu and `Main`. Ask before editing each other's files.
+Using the program
 
-## How to start
+Every menu shows the numbers and you should type back number and press Enter.
+For yes/no questions, just type 'y' or 'n'
+'0' always meands finish or cancel.
 
-```
-git clone https://github.com/ruzibaevo6/MilkshakeOrder.git
-cd MilkshakeOrder
-git config user.name "Your Name"
-git config user.email "your-github-email"
-git switch -c feature/order
-```
+## Design patterns
 
-Use your own Git name and email, because the log must show both of us. Make small commits with clear messages, such as "Add order class". Open a pull request when a step works, then start the next branch from an updated `main`:
+We used three design patterns: one creational, one structural and one behavioural.
 
-```
-git switch main
-git pull
-git switch -c feature/command-undo
-```
+### Creational: Factory Method
 
-## Dates
+**Classes:** `MilkshakeCreator` (abstract), `ChocolateCreator`, `VanillaCreator`,
+`StrawberryCreator`.
 
-| Date | Goal |
-|---|---|
-| 5 December | All code finished |
-| 6 December | Test together |
-| 7-8 December | Class diagram, README, screenshots and report |
-| 9 December | Submit |
+`MilkshakeCreator` has an abstract method `createMilkshake()`, and each flavour has
+its own creator that decides which milkshake object is made. The method
+`prepareMilkshake()` calls `createMilkshake()` and works with any flavour, because
+it only uses the `Milkshake` interface.
 
-## README checklist before submission
-- [ ] Main features
-- [ ] Creational pattern and why
-- [ ] Structural pattern and why
-- [ ] Behavioural pattern and why
-- [ ] Git usernames with student IDs
-- [ ] Notes and assumptions
-- [ ] Team-only sections deleted
+    MilkshakeCreator creator = new ChocolateCreator();
+    Milkshake shake = creator.prepareMilkshake();
+
+**Why:** the menu does not create milkshakes with `new ChocolateMilkshake()`. It
+only chooses a creator, so the menu does not depend on the concrete flavour classes.
+To add a new flavour, for example banana, we only need to add `BananaMilkshake` and
+`BananaCreator`, and the rest of the code does not change.
+
+### Structural: Decorator
+
+**Classes:** `ToppingDecorator` (abstract), `WhippedCream`, `Oreo`,
+`SauceDecorator` (abstract), `CaramelSyrup`, `ChocolateSyrup`.
+
+A topping is a `Milkshake` and also has a `Milkshake` inside it. When a topping is
+added, it wraps the current milkshake and adds its own name and price to the
+description and price of the milkshake inside.
+
+    shake = new WhippedCream(shake);   // 30,000 + 5,000 = 35,000 soums
+    shake = new Oreo(shake);           // 35,000 + 6,000 = 41,000 soums
+
+The one-sauce rule is also done with the decorator. `SauceDecorator` checks
+`hasSauce()` on the milkshake inside it and refuses a second sauce, even if another
+topping is between them.
+
+**Why:** with 3 flavours and 4 toppings there are too many combinations to make a
+class for each one. With Decorator, toppings can be added in any order and any
+number at runtime, and a new topping is just one new small class.
+
+## Behavioural: Command
+
+**Classes:** `Command` (interface), `AddToppingCommand`, `CommandHistory`.
+
+Adding a topping is an object, `AddToppingCommand`, with two methods: `execute()`
+and `undo()`. Before adding the topping, the command saves the previous milkshake,
+so `undo()` can put it back. `CommandHistory` runs the commands and keeps them in a
+stack, so undo always removes the last topping first. If a topping is refused, for
+example a second sauce, the command is not saved in the history.
+
+**Why:** we needed an undo feature. With Command, every action knows how to undo
+itself, and the menu only calls `history.undoLast()` without knowing which topping
+was added. New actions with undo can be added later without changing the menu
+logic.
+
+## OOP principles
+
+### Encapsulation
+
+As we discussed in the classes, the data of each class is private and can only be changed through its methods.
+
+- `BaseMilkshake` keeps `name` and `basePrice` as `private final` fields, and the
+  constructor checks them: an empty name or a price of 0 or less is not accepted.
+- `ToppingDecorator` keeps the wrapped milkshake, the topping name and the topping
+  price private.
+- `Order` keeps the milkshake private, and `setMilkshake()` does not accept `null`.
+- `CardPayment` keeps `balance` private, so it can only change through `pay()`.
+
+### Inheritance
+
+Common code is written once in a parent class and reused by the child classes.
+
+- `ChocolateMilkshake`, `VanillaMilkshake` and `StrawberryMilkshake` extend
+  `BaseMilkshake` and only pass their name and price to it.
+- `WhippedCream`, `Oreo` and `SauceDecorator` extend `ToppingDecorator`, and
+  `CaramelSyrup` and `ChocolateSyrup` extend `SauceDecorator`.
+- The three creators extend `MilkshakeCreator`.
+
+### Abstraction
+
+The program works with general types and hides the details of each class.
+
+- Interfaces: `Milkshake`, `Command` and `Payment` say what an object can do, but
+  not how.
+- Abstract classes: `BaseMilkshake`, `ToppingDecorator`, `SauceDecorator` and
+  `MilkshakeCreator` cannot be created directly. They hold the shared logic, and
+  the child classes fill in the details.
+
+### Polymorphism
+
+One variable can hold objects of different types, and the right method runs for
+each one.
+
+- In `ConsoleMenu`, the variable `Payment payment` holds either a `CashPayment` or
+  a `CardPayment`. The menu calls `payment.pay(total)` the same way, but cash gives
+  change and card checks the balance.
+- The variable `Milkshake` in `Order` can hold a plain milkshake or a milkshake
+  with any number of toppings. `getPrice()` and `getDescription()` give the right
+  result for both.
+- `MilkshakeCreator creator` holds one of three creators, and `createMilkshake()`
+  returns a different flavour for each one.
+- `SauceDecorator` overrides `hasSauce()` to return `true`, while other toppings
+  ask the milkshake inside them.
+
+
+## Team and Git usernames
+
+Two students completed this project, Bekhruz Ruziboev (00020550) and Azizbek Tukhtasinov (00024660). The GitHub usernames are ruzibaevo6 and cheezysteezy. We divided the tasks between each other and helped the parts where we lacked experience or needed help so the whole project includes both of our work and knowledge as a team.
